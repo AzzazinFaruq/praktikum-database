@@ -1,0 +1,52 @@
+/* Tampilan​‌​​​‌‌​​‌‌​​​​‌​‌‌‌​​‌​​‌‌‌​‌​‌​‌‌‌​​​‌​​‌​​​​​​‌​​​​​‌​‌‌‌‌​‌​​‌‌​‌​​‌​‌‌‌‌​‌​​‌‌​​​​‌​‌‌​‌‌‌​​​‌​​​​​​‌​‌​​‌​​‌‌​‌​​‌​‌‌‌‌​​‌​‌‌​​​​‌​‌‌​‌‌‌​​‌‌‌​​‌‌​‌‌​​​​‌​​‌​​​​​​​‌‌​‌​‌​​‌‌​​​​​​‌‌​‌​​​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​‌​‌​​‌‌​​​‌​​‌‌​​​​​​‌‌​‌​​​​‌‌​​‌‌ dashboard (build 6a71ca2ff7e8) */
+/* Warna utama: ubah nilai di :root untuk mengganti tema halaman. */
+:root {
+  --latar: #f4f6fb;
+  --panel: #ffffff;
+  --teks: #1c2540;
+  --redup: #5c6784;
+  --aksen: #1d4ed8;
+  --garis: #d5dbea;
+  --galat: #b91c1c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--latar);
+  color: var(--teks);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+main { max-width: 900px; margin: 0 auto; padding: 32px 20px 48px; }
+h1 { margin: 0 0 4px; font-size: 1.8rem; }
+header p { margin: 0 0 24px; color: var(--redup); }
+code { color: var(--aksen); }
+
+.kontrol { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+select, button {
+  font: inherit;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--garis);
+  background: var(--panel);
+  color: var(--teks);
+}
+button { background: var(--aksen); color: #ffffff; border-color: var(--aksen); font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+#status { color: var(--redup); font-size: .9rem; }
+#status.galat { color: var(--galat); }
+
+.ringkasan { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.kartu { background: var(--panel); border: 1px solid var(--garis); border-radius: 10px; padding: 14px 16px; }
+.kartu span { display: block; color: var(--redup); font-size: .85rem; }
+.kartu strong { font-size: 1.35rem; color: var(--aksen); }
+
+table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 10px; overflow: hidden; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--garis); }
+th { color: var(--redup); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+tbody tr:last-child td { border-bottom: 0; }
+#kosong { color: var(--redup); text-align: center; padding: 20px; }
+
+.led { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+button.sekunder { background: var(--panel); color: var(--aksen); }
+#led-status { margin: 10px 0 0; font-weight: 600; }

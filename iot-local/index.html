@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id" data-build="6a71ca2ff7e8">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoring Suhu Ruang Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Dashboard​‌​​​‌‌​​‌‌​​​​‌​‌‌‌​​‌​​‌‌‌​‌​‌​‌‌‌​​​‌​​‌​​​​​​‌​​​​​‌​‌‌‌‌​‌​​‌‌​‌​​‌​‌‌‌‌​‌​​‌‌​​​​‌​‌‌​‌‌‌​​​‌​​​​​​‌​‌​​‌​​‌‌​‌​​‌​‌‌‌‌​​‌​‌‌​​​​‌​‌‌​‌‌‌​​‌‌‌​​‌‌​‌‌​​​​‌​​‌​​​​​​​‌‌​‌​‌​​‌‌​​​​​​‌‌​‌​​​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​‌​‌​​‌‌​​​‌​​‌‌​​​​​​‌‌​‌​​​​‌‌​​‌‌ monitoring -->
+  <main>
+    <header>
+      <h1>Monitoring Suhu Ruang Lab</h1>
+      <p>Riwayat pengukuran suhu dan kelembapan ruangan dari database <code>iot_kampus</code>.</p>
+    </header>
+
+    <section class="kontrol">
+      <label for="perangkat">Perangkat</label>
+      <select id="perangkat">
+        <option value="">Semua perangkat</option>
+        <option value="LAB-01">LAB-01</option>
+        <option value="LAB-02">LAB-02</option>
+        <option value="LAB-03">LAB-03</option>
+      </select>
+      <button id="muat">Muat ulang data</button>
+      <span id="status" role="status"></span>
+    </section>
+
+    <section class="ringkasan">
+      <div class="kartu"><span>Jumlah data</span><strong id="jumlah">0</strong></div>
+      <div class="kartu">
+        <span>Kontrol LED</span>
+        <div class="led">
+          <select id="led-device" aria-label="Perangkat LED">
+            <option value="LAB-01">LAB-01</option>
+            <option value="LAB-02">LAB-02</option>
+          </select>
+          <button id="led-on">ON</button>
+          <button id="led-off" class="sekunder">OFF</button>
+        </div>
+        <p id="led-status" role="status"></p>
+      </div>
+    </section>
+
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Perangkat</th><th>Suhu (°C)</th><th>Kelembapan (%)</th><th>Waktu (WIB)</th></tr>
+      </thead>
+      <tbody id="baris"></tbody>
+    </table>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
